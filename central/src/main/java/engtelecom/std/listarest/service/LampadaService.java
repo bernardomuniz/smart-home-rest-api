@@ -1,5 +1,4 @@
 package engtelecom.std.listarest.service;
-
 import engtelecom.std.listarest.entities.Lampada;
 import org.springframework.stereotype.Component;
 
@@ -17,5 +16,9 @@ public class LampadaService {
 
     public boolean verEstado(){
         return lampada.getEstado();
+    }
+
+    public Lampada getLampada(){
+        return lampada;
     }
 }
