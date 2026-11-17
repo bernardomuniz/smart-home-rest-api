@@ -19,10 +19,6 @@ public class LampadaService {
         lampada.setLigada(false);
     }
 
-    public boolean verEstado(){
-        return lampada.isLigada();
-    }
-
     public boolean validaBrilho(int brilho){
         
         if(brilho < 0 || brilho > 100){
@@ -34,4 +30,5 @@ public class LampadaService {
     public Lampada getLampada(){
         return lampada;
     }
+
 }

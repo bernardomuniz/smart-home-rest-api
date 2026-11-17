@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import engtelecom.std.listarest.dto.LampadaDTO;
 import engtelecom.std.listarest.entities.Lampada;
 import engtelecom.std.listarest.exceptions.BrilhoInvalidoException;
 
@@ -24,22 +25,23 @@ public class LampadaController {
     @Autowired
     public LampadaService lampadaService;
 
-    
+    public LampadaDTO lampadaDTO;
+
     // GET: Buscando a situação da lâmpada
-    @GetMapping("/{situacao}")
+    @GetMapping("/situacao")
     @ResponseStatus(HttpStatus.OK)
-    public boolean obterSituacao(){
-        return this.lampadaService.verEstado();
+    public Lampada obterSituacao(){
+        return this.lampadaService.getLampada();
     }
     
-    // PATCH : ligar a lampada
+    // PUT : ligar a lampada
     @PutMapping("/ligar")
     @ResponseStatus(HttpStatus.OK)
     public void ligarLampada(){
         this.lampadaService.ligarLampada();
     }
 
-    // PATCH : desligar a  lampada
+    // PUT : desligar a  lampada
     @PutMapping("/desligar")
     @ResponseStatus(HttpStatus.OK)
     public void desligarLampada(){
@@ -49,7 +51,7 @@ public class LampadaController {
     // PATCH: atualiza o brilho da lâmpada
     @PatchMapping("/{brilho}")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarBrilho(@PathVariable int brilho){
+    public void atualizarBrilho(@PathVariable("brilho") int brilho){
         if(this.lampadaService.validaBrilho(brilho)){
             this.lampadaService.atualizarBrilho(brilho);
         }else{

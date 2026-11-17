@@ -1,5 +1,6 @@
 package engtelecom.std.listarest.dto;
 
+
 public class LampadaDTO {
     private int brilho;
     private boolean ligada;
@@ -12,12 +13,16 @@ public class LampadaDTO {
         this.brilho = brilho;
     }
 
-    public boolean isEstado() {
+    public boolean isLigada() {
         return ligada;
     }
 
-    public void setEstado(boolean ligada) {
+    public void setLigada(boolean ligada) {
         this.ligada = ligada;
+    }
+
+    public LampadaDTO getLampada(){
+        return this;
     }
     
 }
