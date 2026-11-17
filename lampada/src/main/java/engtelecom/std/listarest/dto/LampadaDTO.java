@@ -1,28 +1,9 @@
 package engtelecom.std.listarest.dto;
 
+import jakarta.validation.constraints.NotNull;
 
-public class LampadaDTO {
-    private int brilho;
-    private boolean ligada;
-
-    public int getBrilho() {
-        return brilho;
-    }
-
-    public void setBrilho(int brilho) {
-        this.brilho = brilho;
-    }
-
-    public boolean isLigada() {
-        return ligada;
-    }
-
-    public void setLigada(boolean ligada) {
-        this.ligada = ligada;
-    }
-
-    public LampadaDTO getLampada(){
-        return this;
-    }
-    
-}
+public record LampadaDTO(
+    @NotNull(message = "estado não pode estar vazio")
+    @NotNull(message = "brilho não pode estar vazio")
+    int brilho, boolean ligada
+) {}

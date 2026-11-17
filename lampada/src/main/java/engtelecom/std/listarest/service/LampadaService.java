@@ -1,22 +1,19 @@
 package engtelecom.std.listarest.service;
 import org.springframework.stereotype.Component;
-
 import engtelecom.std.listarest.entities.Lampada;
 
 @Component
 public class LampadaService {
     Lampada lampada = new Lampada(100, true);
 
-    public void atualizarBrilho(int brilho){
+    public Lampada atualizarBrilho( int brilho){
         lampada.setBrilho(brilho);
+        return lampada;
     }
 
-    public void ligarLampada(){
-        lampada.setLigada(true);
-    }
-
-    public void desligarLampada(){
-        lampada.setLigada(false);
+    public Lampada alterarEstado(boolean estado){
+        lampada.setLigada(estado);
+        return lampada;
     }
 
     public boolean validaBrilho(int brilho){
