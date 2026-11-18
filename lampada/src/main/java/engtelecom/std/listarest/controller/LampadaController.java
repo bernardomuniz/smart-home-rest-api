@@ -29,23 +29,20 @@ public class LampadaController {
         return this.lampadaService.getLampada();
     }
     
-    // PATCH: atualiza somente os campos enviados no corpo
+    // PATCH: alterando parâmetros da lampada
     @PatchMapping
     @ResponseStatus(HttpStatus.OK)
     public void atualizarLampada(@RequestBody LampadaDTO dto){
         if (dto.brilho() != null) {
-            boolean validaBrilho = lampadaService.validaBrilho(dto.brilho());
-
-            if (!validaBrilho) {
+            if (!lampadaService.validaBrilho(dto.brilho())) {
                 throw new BrilhoInvalidoException(dto.brilho());
-            }else{
-                lampadaService.atualizarBrilho(dto.brilho());
             }
         }
 
         if (dto.ligada() != null) {
             lampadaService.alterarEstado(dto.ligada());
+        }if (dto.brilho() != null) {
+            lampadaService.atualizarBrilho(dto.brilho());
         }
-
     }
 }

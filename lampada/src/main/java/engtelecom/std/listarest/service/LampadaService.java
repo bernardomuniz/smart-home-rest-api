@@ -11,19 +11,19 @@ public class LampadaService {
         return lampada;
     }
 
-    public Lampada alterarEstado(boolean estado){
-        lampada.setLigada(estado);
-        return lampada;
-    }
-
-    public boolean validaBrilho(int brilho){
-        
+    public boolean validaBrilho(int brilho){  
         if(brilho < 0 || brilho > 100){
             return false;
         }
         return true;
     }
 
+    public Lampada alterarEstado(boolean estado){
+        lampada.setLigada(estado);
+        return lampada;
+    }
+
+    
     public Lampada getLampada(){
         return lampada;
     }

@@ -24,6 +24,4 @@ public class Lampada {
     public void setLigada(boolean ligada) {
         this.ligada = ligada;
     }
-
-
 }
