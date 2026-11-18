@@ -4,7 +4,7 @@ import engtelecom.std.listarest.entities.Lampada;
 
 @Component
 public class LampadaService {
-    Lampada lampada = new Lampada(100, true);
+    private Lampada lampada = new Lampada(100, true);
 
     public Lampada atualizarBrilho( int brilho){
         lampada.setBrilho(brilho);
