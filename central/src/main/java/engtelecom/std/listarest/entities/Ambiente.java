@@ -1,4 +1,5 @@
 package engtelecom.std.listarest.entities;
 
-public class TV {
+public class Ambiente {
+    
 }

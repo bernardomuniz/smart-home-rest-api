@@ -2,7 +2,7 @@ package engtelecom.std.listarest.service;
 import org.springframework.stereotype.Component;
 
 @Component
-public class CentralService {
+public class DispositivoService {
       
     
 }
