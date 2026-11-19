@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import engtelecom.std.listarest.dto.LampadaDTO;
+
+import engtelecom.std.listarest.dto.LampadaBrilhoDTO;
+import engtelecom.std.listarest.dto.LampadaLigadaDTO;
 import engtelecom.std.listarest.entities.Lampada;
 import engtelecom.std.listarest.exceptions.BrilhoInvalidoException;
 
@@ -29,20 +31,24 @@ public class LampadaController {
         return this.lampadaService.getLampada();
     }
     
-    // PATCH: alterando parâmetros da lampada
-    @PatchMapping
+    // PATCH: alterando brilho da lampada
+    @PatchMapping("/brilho")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarLampada(@RequestBody LampadaDTO dto){
-        if (dto.brilho() != null) {
+    public void atualizarBrilho(@RequestBody LampadaBrilhoDTO dto){
             if (!lampadaService.validaBrilho(dto.brilho())) {
                 throw new BrilhoInvalidoException(dto.brilho());
+            }else{
+                lampadaService.atualizarBrilho(dto.brilho());
             }
-        }
-
-        if (dto.ligada() != null) {
-            lampadaService.alterarEstado(dto.ligada());
-        }if (dto.brilho() != null) {
-            lampadaService.atualizarBrilho(dto.brilho());
-        }
+        
     }
+
+    // PATCH: alterando estado da lampada
+    @PatchMapping("/estado")
+    @ResponseStatus(HttpStatus.OK)
+    public void atualizarEstado(@RequestBody LampadaLigadaDTO dto){
+            lampadaService.alterarEstado(dto.ligada());
+       
+    }
+
 }

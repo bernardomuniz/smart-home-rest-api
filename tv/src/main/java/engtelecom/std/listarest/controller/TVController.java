@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import engtelecom.std.listarest.dto.TVDTO;
+import engtelecom.std.listarest.dto.TVCanalDTO;
+import engtelecom.std.listarest.dto.TVLigadaDTO;
+import engtelecom.std.listarest.dto.TVVolumeDTO;
 import engtelecom.std.listarest.entities.TV;
 import engtelecom.std.listarest.exceptions.CanalInvalidoException;
 import engtelecom.std.listarest.exceptions.VolumeInvalidoException;
@@ -28,30 +30,34 @@ public class TVController {
         return this.tvService.getTV();
     }
     
-      // PATCH: alterando parâmetros da TV
-    @PatchMapping 
+      // PATCH: alterando estado da TV
+    @PatchMapping("/estado")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarTV(@RequestBody TVDTO dto){
-        if (dto.volume() != null) {
-            if (!tvService.validaVolume(dto.volume())) {
-                throw new VolumeInvalidoException(dto.volume());
-            }
-        } 
-        
-        if (dto.canal() != null) {
-            if (!tvService.validaCanal(dto.canal())) {
-                throw new CanalInvalidoException(dto.canal());
-            }
-        } 
-        
-        if (dto.ligada() != null) {
-            tvService.alterarEstado(dto.ligada());
-        }if (dto.canal() != null) {
+    public void atualizarEstado(@RequestBody TVLigadaDTO dto){
+        tvService.alterarEstado(dto.ligada());
+    }
+
+    // PATCH: alterando canal da TV
+    @PatchMapping("/canal")
+    @ResponseStatus (HttpStatus.OK)
+    public void atualizarCanal(@RequestBody TVCanalDTO dto){
+        if(!tvService.validaCanal(dto.canal())){
+           throw new CanalInvalidoException(dto.canal());
+        }else{
             tvService.alterarCanal(dto.canal());
-        }if (dto.volume() != null ) {
+        }
+    }
+
+
+    // PATCH: alterando volume da TV
+    @PatchMapping("/volume")
+    @ResponseStatus (HttpStatus.OK)
+    public void atualizarCanal(@RequestBody TVVolumeDTO dto){
+        if(!tvService.validaVolume(dto.volume())){
+           throw new VolumeInvalidoException(dto.volume());
+        }else{
             tvService.alterarVolume(dto.volume());
         }
-
     }
 
 }

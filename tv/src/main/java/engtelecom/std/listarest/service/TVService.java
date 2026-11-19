@@ -6,7 +6,7 @@ import engtelecom.std.listarest.entities.TV;
 
 @Component 
 public class TVService {
-    private TV tv = new TV(0, 10, true);
+    final private TV tv = new TV(0, 10, true);
 
     public TV alterarCanal(int canal){
         tv.setCanal(canal);
@@ -25,18 +25,12 @@ public class TVService {
 
     // Volume da TV é no máximo até 100
     public boolean validaVolume(int volume){  
-        if(volume < 0 || volume > 100){
-            return false;
-        }
-        return true;
+        return !(volume < 0 || volume > 100);
     }
 
     // Canal deve ser um número maior ou igual a 0
     public boolean validaCanal(int canal){  
-        if(canal < 0 ){
-            return false;
-        }
-        return true;
+        return canal >= 0;
     }
 
     public TV getTV(){
