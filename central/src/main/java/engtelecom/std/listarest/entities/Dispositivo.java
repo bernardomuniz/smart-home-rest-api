@@ -1,20 +1,20 @@
 package engtelecom.std.listarest.entities;
 
 public class Dispositivo {
-    private int id;
+    private Long id;
     private String url;
     private String tipo;
 
-    public Dispositivo(int id, String tipo, String url) {
+    public Dispositivo(Long id, String tipo, String url) {
         this.id = id;
         this.tipo = tipo;
         this.url = url;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
     public String getUrl() {
