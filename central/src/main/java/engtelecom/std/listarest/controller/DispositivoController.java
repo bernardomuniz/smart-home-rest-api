@@ -38,7 +38,7 @@ public class DispositivoController {
     // Controla individualmente um dispositivo
     @PatchMapping ("/{id}/{operacao}")
     @ResponseStatus(HttpStatus.OK)
-    public Dispositivo controlarDispositivo(@PathVariable("id") long id, @PathVariable("operacao") String operacao, @RequestBody Map<String,Object> comando){
+    public Map<String, Object> controlarDispositivo(@PathVariable("id") long id, @PathVariable("operacao") String operacao, @RequestBody Map<String,Object> comando){
         return dispositivoService.controlarDispositivo(id, operacao, comando);
     }
 

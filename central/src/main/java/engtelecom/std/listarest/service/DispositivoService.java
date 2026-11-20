@@ -88,7 +88,7 @@ public class DispositivoService {
     }
 
     
-    public Dispositivo controlarDispositivo(Long id, String operacao, Map<String, Object> comando) {
+    public Map<String, Object> controlarDispositivo(Long id, String operacao, Map<String, Object> comando) {
         Dispositivo dispositivo = buscarPorId(id);
 
         if (dispositivo == null) {
@@ -122,7 +122,7 @@ public class DispositivoService {
         } catch (IOException | InterruptedException e) {
             throw new DispositivoIndisponivelException();
         }
-        return dispositivo;
+        return consultarDispositivoPorId(id);
     }
 
 }

@@ -1,64 +1,76 @@
 package engtelecom.std.listarest.service;
 
-import java.net.http.HttpClient;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import org.springframework.stereotype.Component;
 
 import engtelecom.std.listarest.entities.Ambiente;
-import engtelecom.std.listarest.entities.Dispositivo;
 import engtelecom.std.listarest.exceptions.AmbienteDuplicadoException;
-import tools.jackson.databind.json.JsonMapper;
+import engtelecom.std.listarest.exceptions.AmbienteNaoEncontradoException;
+import engtelecom.std.listarest.exceptions.DispositivoNaoEncontradoException;
 
 @Component
 public class AmbienteService {
-    // lista de todos os ambientes criados na api central
-    private List<Ambiente> ambientes;
     // hash de ambientes e um set com os dispositivos associados a esse ambiente
-    private final Map<Ambiente, Set<Dispositivo>> ambientesPorDispositivo;
+    private final Map<String, Ambiente> ambientes;
 
-    private final HttpClient client;
-    private static final JsonMapper jsonMapper = JsonMapper.builder().build();
+    private final DispositivoService dispositivoService;
 
     public AmbienteService() {
-        this.ambientes = new ArrayList<>();
-        this.ambientesPorDispositivo = new HashMap<>();
-        this.client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        this.ambientes = new HashMap<>();
+        this.dispositivoService = new DispositivoService();
     }
 
     public Ambiente cadastrarAmbiente(Ambiente ambiente) {
 
-        for (Ambiente a : ambientes) {
-            if (a.getNome().equals(ambiente.getNome())) {
-                throw new AmbienteDuplicadoException(ambiente.getNome());
-            }
+        if (ambientes.containsKey(ambiente.getNome())) {
+            throw new AmbienteDuplicadoException(ambiente.getNome());
         }
 
-        ambientes.add(ambiente);
+        ambientes.put(ambiente.getNome(), ambiente);
         return ambiente;
     }
 
     public boolean deletarAmbiente(String nome) {
-        if (this.ambientes.removeIf(a -> a.getNome().equals(nome))) {
-            Ambiente ambienteEncontrado = null;
-            for (Ambiente a : ambientesPorDispositivo.keySet()) {
-                if (a.getNome().equals(nome)) {
-                    ambienteEncontrado = a;
-                    break;
-                }
-            }
-            ambientesPorDispositivo.remove(ambienteEncontrado);
-            return true;
+        if(ambientes.remove(nome) == null){
+            return false;
         }
-        return false;
+        return true;
     }
 
-    public List<Ambiente> buscarAmbientes(){
-       return ambientes;
+    public ArrayList<Ambiente> buscarAmbientes(){
+       return new ArrayList<>(ambientes.values());
+    }
+
+    public Ambiente adicionarDispositivoAmbiente(String nome, Long id){
+        Ambiente ambiente = ambientes.get(nome);
+        
+        if (ambiente == null) {
+            throw new AmbienteNaoEncontradoException(nome);
+        }
+
+        if (dispositivoService.buscarPorId(id) == null) {
+            throw new DispositivoNaoEncontradoException(id);
+        }
+
+        ambiente.getDispositivos().add(id);
+        return ambiente;
+    }
+
+    public Ambiente removerDispositivoAmbiente(String nome, Long id){
+        Ambiente ambiente = ambientes.get(nome);
+        
+        if (ambiente == null) {
+            throw new AmbienteNaoEncontradoException(nome);
+        }
+
+        if (dispositivoService.buscarPorId(id) == null) {
+            throw new DispositivoNaoEncontradoException(id);
+        }
+
+        ambiente.getDispositivos().remove(id);
+        return ambiente;
     }
 }

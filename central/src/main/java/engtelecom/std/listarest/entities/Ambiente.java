@@ -1,15 +1,18 @@
 package engtelecom.std.listarest.entities;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+
+import java.util.Set;
+
 
 public class Ambiente {
     private String nome;
+    private Set<Long> dispositivos = new HashSet<>();
 
     public Ambiente(){
         
     }
-    
+
     public Ambiente(String nome) {
         this.nome = nome;
     }
@@ -20,6 +23,10 @@ public class Ambiente {
 
     public void setNome(String nome) {
         this.nome = nome;
+    }
+
+    public Set<Long> getDispositivos(){
+        return dispositivos;
     }
     
 }

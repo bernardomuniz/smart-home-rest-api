@@ -1,6 +1,6 @@
 package engtelecom.std.listarest.controller;
 
-import java.util.List;
+import java.util.ArrayList;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +24,7 @@ public class AmbienteController {
     private AmbienteService ambienteService;
 
     @GetMapping
-    public List<Ambiente> obterTodosAmbientes() {
+    public ArrayList<Ambiente> obterTodosAmbientes() {
         return ambienteService.buscarAmbientes();
     }
 
@@ -34,12 +34,24 @@ public class AmbienteController {
         return ambienteService.cadastrarAmbiente(ambiente);
     }
 
-    @DeleteMapping ("/{nome}")
+    @DeleteMapping("/{nome}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void  excluirAmbiente(@PathVariable("nome") String nome) {
-       if(!this.ambienteService.deletarAmbiente(nome)){
+    public void excluirAmbiente(@PathVariable("nome") String nome) {
+        if (!this.ambienteService.deletarAmbiente(nome)) {
             throw new AmbienteNaoEncontradoException(nome);
-       }
+        }
+    }
+
+    @PostMapping("/{nome}/dispositivos/{id}")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Ambiente adicionarDispositivoAmbiente(@PathVariable("nome") String nome, @PathVariable("id") long id) {
+        return ambienteService.adicionarDispositivoAmbiente(nome, id);
+    }
+
+    @DeleteMapping("/{nome}/dispositivos/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public Ambiente removerDispositivoAmbiente(@PathVariable("nome") String nome, @PathVariable("id") long id) {
+        return ambienteService.removerDispositivoAmbiente(nome, id);
     }
 
 }
