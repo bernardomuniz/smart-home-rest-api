@@ -24,12 +24,13 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 public class DispositivoService {
 
-    // criando uma lista de dispositivos
+    // lista de todos os dispositivos conectados na api central
     private final List<Dispositivo> dispositivos;
     private final HttpClient client;
     private static final JsonMapper jsonMapper = JsonMapper.builder().build();
 
-    private final Map<String, Set<String>> operacoes = Map.of(
+    // map de operacoes, defininco qual operacao é suportada por cada tipo de dispositivo conectado na central
+    private final Map<String, Set<String>> operacoes = Map.of(  
             "lampada", Set.of("estado", "brilho"),
             "tv", Set.of("estado", "canal", "volume"));
 
@@ -86,6 +87,7 @@ public class DispositivoService {
         throw new DispositivoIndisponivelException();
     }
 
+    
     public Dispositivo controlarDispositivo(Long id, String operacao, Map<String, Object> comando) {
         Dispositivo dispositivo = buscarPorId(id);
 
