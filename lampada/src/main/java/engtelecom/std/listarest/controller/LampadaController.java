@@ -1,6 +1,7 @@
 package engtelecom.std.listarest.controller;
 
 import engtelecom.std.listarest.service.LampadaService;
+import jakarta.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -34,7 +35,7 @@ public class LampadaController {
     // PATCH: alterando brilho da lampada
     @PatchMapping("/brilho")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarBrilho(@RequestBody LampadaBrilhoDTO dto){
+    public void atualizarBrilho(@Valid @RequestBody LampadaBrilhoDTO dto){
             if (!lampadaService.validaBrilho(dto.brilho())) {
                 throw new BrilhoInvalidoException(dto.brilho());
             }else{
@@ -46,7 +47,7 @@ public class LampadaController {
     // PATCH: alterando estado da lampada
     @PatchMapping("/estado")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarEstado(@RequestBody LampadaLigadaDTO dto){
+    public void atualizarEstado(@Valid @RequestBody LampadaLigadaDTO dto){
             lampadaService.alterarEstado(dto.ligada());
        
     }

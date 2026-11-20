@@ -16,6 +16,7 @@ import engtelecom.std.listarest.entities.TV;
 import engtelecom.std.listarest.exceptions.CanalInvalidoException;
 import engtelecom.std.listarest.exceptions.VolumeInvalidoException;
 import engtelecom.std.listarest.service.TVService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping({"/tv", "/tv/"})
@@ -33,14 +34,14 @@ public class TVController {
       // PATCH: alterando estado da TV
     @PatchMapping("/estado")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarEstado(@RequestBody TVLigadaDTO dto){
+    public void atualizarEstado(@Valid @RequestBody TVLigadaDTO dto){
         tvService.alterarEstado(dto.ligada());
     }
 
     // PATCH: alterando canal da TV
     @PatchMapping("/canal")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarCanal(@RequestBody TVCanalDTO dto){
+    public void atualizarCanal(@Valid @RequestBody TVCanalDTO dto){
         if(!tvService.validaCanal(dto.canal())){
            throw new CanalInvalidoException(dto.canal());
         }else{
@@ -52,7 +53,7 @@ public class TVController {
     // PATCH: alterando volume da TV
     @PatchMapping("/volume")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarCanal(@RequestBody TVVolumeDTO dto){
+    public void atualizarVolume(@Valid @RequestBody TVVolumeDTO dto){
         if(!tvService.validaVolume(dto.volume())){
            throw new VolumeInvalidoException(dto.volume());
         }else{
