@@ -26,16 +26,18 @@ public class DispositivoService {
 
     // lista de todos os dispositivos conectados na api central
     private final List<Dispositivo> dispositivos;
-    private final HttpClient client;
-    private static final JsonMapper jsonMapper = JsonMapper.builder().build();
 
-    // map de operacoes, defininco qual operacao é suportada por cada tipo de dispositivo conectado na central
-    private final Map<String, Set<String>> operacoes = Map.of(  
+    // map de operacoes, definindo qual operacao é suportada por cada tipo de
+    // dispositivo conectado na central
+    private final Map<String, Set<String>> operacoes = Map.of(
             "lampada", Set.of("estado", "brilho"),
             "tv", Set.of("estado", "canal", "volume"));
 
     // contador de ids
-    private static final AtomicLong contador = new AtomicLong();
+    private final AtomicLong contador = new AtomicLong();
+
+    private final HttpClient client;
+    private static final JsonMapper jsonMapper = JsonMapper.builder().build();
 
     public DispositivoService() {
         dispositivos = new ArrayList<>();
@@ -44,6 +46,7 @@ public class DispositivoService {
         this.cadastrarDispositivo("tv", "http://localhost:8082/tv");
     }
 
+    // cadastra os dispositivos com base no tipo e na url
     public Dispositivo cadastrarDispositivo(String tipo, String url) {
         Long id = contador.incrementAndGet();
         Dispositivo dispositivo = new Dispositivo(id, tipo, url);
@@ -51,24 +54,29 @@ public class DispositivoService {
         return dispositivo;
     }
 
+    // returna a lista de todos os dispositivos conectados na central
     public List<Dispositivo> buscarTodos() {
         return dispositivos;
     }
 
+    // busca um dispositivo conectado na central pelo id
     public Dispositivo buscarPorId(Long id) {
         return this.dispositivos.stream().filter(d -> d.getId().equals(id))
                 .findFirst().orElse(null);
     }
 
+    // retorna um json com o estado atual dos atributos de cada dispositivo:
+    // ex: localhost:8080/dispositivos/1 -> retorno: {"brilho":100,"ligada":true}
     public Map<String, Object> consultarDispositivoPorId(long id) {
-        Dispositivo dispositivo = buscarPorId(id);
+        Dispositivo dispositivo = buscarPorId(id); // busca o dispositivo pelo id
 
         if (dispositivo == null) {
-            throw new DispositivoNaoEncontradoException(id);
+            throw new DispositivoNaoEncontradoException(id); // lança uma exceção se não encontrar
         }
 
+        String url = dispositivo.getUrl(); // pega a url do dispositivo para realizar a requisição http
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(dispositivo.getUrl()))
+                .uri(URI.create(url))
                 .header("Accept", "application/json")
                 .GET()
                 .build();
@@ -76,18 +84,20 @@ public class DispositivoService {
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() == 200) {
-                Map<String, Object> estado = jsonMapper.readValue(response.body(),
+                //mapa de string (chave: ligada, brilho, volume e etc) e object(valor: boolean, int e etc) para guardar o retorno da requisição 
+                Map<String, Object> estado = jsonMapper.readValue(response.body(), 
                         new TypeReference<Map<String, Object>>() {
                         });
-                return estado;
+                return estado; // retorna o estado do objeto
             }
         } catch (IOException | InterruptedException e) {
-            throw new DispositivoIndisponivelException();
+            throw new DispositivoIndisponivelException(); // se não conseguiu fazer a requisição, retorna uma exceção
         }
         throw new DispositivoIndisponivelException();
     }
 
-    
+
+    // controlar individualmente um dispositivo
     public Map<String, Object> controlarDispositivo(Long id, String operacao, Map<String, Object> comando) {
         Dispositivo dispositivo = buscarPorId(id);
 
@@ -96,7 +106,7 @@ public class DispositivoService {
         }
 
         String url = dispositivo.getUrl();
-        String jsonBody = jsonMapper.writeValueAsString(comando);
+        String jsonBody = jsonMapper.writeValueAsString(comando); 
 
         Set<String> operacoesDispostivo = operacoes.get(dispositivo.getTipo());
 
@@ -104,6 +114,7 @@ public class DispositivoService {
             throw new OperacaoNaoSuportadaException(operacao, dispositivo.getTipo());
         }
 
+        // requisição http realizando um patch no dispositivo
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url + "/" + operacao))
                 .header("Content-Type", "application/json")
@@ -120,9 +131,9 @@ public class DispositivoService {
                 default -> throw new DispositivoIndisponivelException();
             }
         } catch (IOException | InterruptedException e) {
-            throw new DispositivoIndisponivelException();
+            throw new DispositivoIndisponivelException(); // se não conseguiu fazer a requisição, retorna uma exceção
         }
-        return consultarDispositivoPorId(id);
+        return consultarDispositivoPorId(id); // consulta o estado novo do dispositivo depois de fazer a alteração
     }
 
 }

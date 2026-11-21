@@ -7,6 +7,7 @@ import java.util.Set;
 
 public class Ambiente {
     private String nome;
+    // um ambiente possui um set com todos ids dos dispositivos associados a ele
     private Set<Long> dispositivos = new HashSet<>();
 
     public Ambiente(){

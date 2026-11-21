@@ -1,9 +1,9 @@
 package engtelecom.std.listarest.entities;
 
 public class Dispositivo {
-    private Long id;
-    private String url;
-    private String tipo;
+    private Long id; //id que identifica uma api conectada na central
+    private String url; // url da api
+    private String tipo; // tipo: tv ou lampada
 
     public Dispositivo(Long id, String tipo, String url) {
         this.id = id;
