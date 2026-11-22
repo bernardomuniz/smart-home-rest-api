@@ -16,7 +16,10 @@ O projeto em Java com Spring Boot se baseia na construção de APIs Web RESTful 
 
 # Instruções para iniciar um cenário completo
 
-Abaixo são listados o passo a passo para realizar um cenário de testes contendo a API dos dispositivos IOT e da Central de Automação. Também são dados alguns exemplos de requisições para cada API usando o Insomnia.
+- Abaixo são listados o passo a passo para realizar um cenário de testes contendo a API dos dispositivos IOT e da Central de Automação. Também são dados alguns exemplos de requisições para cada API usando o Insomnia.
+
+- Dentro do diretório `colecao-api ` é disponibilizado um arquivo de import da Coleção Bruno e do Insomnia para replicação dos testes realizados abaixo. 
+
 
 ## API Lâmpada
 
@@ -218,8 +221,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
 - **Retorno:**
   - Nota-se que os dispositivos conectados na central recebem um ID. No exemplo abaixo, o dispositivo Lâmpada possui o ID 1 e a TV possui o ID 2. Esses IDs serão utilizados posteriormente para realizar alterações de maneira individual em cada aparelho.
 
-  - Os dispositivos e seus endereços já estão configurados estaticamente no código da central para quando ela for inicializada. Caso queira utilizar mais dispositivos, é necessário alterar o construtor da classe `DispositivoService.java` presente na pasta `service`. Utilize o método `cadastrarDispositivo` informando seu tipo (lâmpada ou TV) e sua URL.
-
     <p align="center">
     <img src="pictures/central/central1.png" width="800">
     </p>
@@ -400,6 +401,33 @@ Após a inicialização da aplicação, será possível realizar requisições H
     <p align="center">
         <img src="pictures/central/central12.png" width="800">
     </p>
+
+## Como iniciar mais dispositivos IOT:
+- Atualmente, existem dois dispositivos IOT disponíveis para realizar requisições. Estes são declarados de maneira estática no código. Entretando, é possível simular um cenário com `N` APIs IOTs.
+- Siga os passos abaixo para inicializar mais dispositivos IOT e realizar requisições na central:
+
+
+1) Entrar no arquivo `DispositivoService.java` dentro da pasta `service` da API Central e adicionar um novo dispositivo no método construtor da classe. Informe sua URL e porta (não utilze as portas 8080, 8081 e 8082):
+```
+public DispositivoService() {
+        dispositivos = new ArrayList<>();
+        this.client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        this.cadastrarDispositivo("lampada", "http://localhost:8081/lampada");
+        this.cadastrarDispositivo("tv", "http://localhost:8082/tv");
+        
+        # Cadastrando um novo dispositivo lâmpada na porta 8083
+        this.cadastrarDispositivo("lampada", "http://localhost:8083/lampada");
+    }
+
+```
+
+2) Por fim, basta abrir um novo terminal e executar o seguinte comando:
+
+```
+cd lampada
+./gradlew bootRun --args='--server.port=8083'
+
+```
 
 
 ## Implementações do sistema:

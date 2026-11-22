@@ -1,0 +1,436 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1794877542233
+  modified: 1794877542233
+  description: ""
+collection:
+  - name: LÂMPADA
+    meta:
+      id: fld_938041b3a353499da6b3297404328f61
+      created: 1795010491603
+      modified: 1795364848218
+      sortKey: -1795010491605
+      description: ""
+    children:
+      - url: localhost:8081/lampada/estado
+        name: DESLIGAR
+        meta:
+          id: req_ac90f3267c814bbf96c8bacf348599ff
+          created: 1794878569278
+          modified: 1795370759894
+          isPrivate: false
+          description: ""
+          sortKey: -1795010498639
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: ' {"ligada": false}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8081/lampada
+        name: OBTER SITUAÇÃO
+        meta:
+          id: req_2e97b3a0bd234083aca2a306a5fb0273
+          created: 1794879605123
+          modified: 1795370238659
+          isPrivate: false
+          description: ""
+          sortKey: -1795010498764
+        method: GET
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8081/lampada/brilho
+        name: ALTERAR BRILHO
+        meta:
+          id: req_9ae8d7f90a4a4b89be1912a04a867575
+          created: 1794880100812
+          modified: 1795371757653
+          isPrivate: false
+          description: ""
+          sortKey: -1795010498664
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"brilho": 101}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8081/lampada/estado
+        name: LIGAR
+        meta:
+          id: req_5fb484f4959c4e97b88a85a1246a8425
+          created: 1795136090215
+          modified: 1795371579282
+          isPrivate: false
+          description: ""
+          sortKey: -1795010498651.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: ' {"ligada": true}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: TV
+    meta:
+      id: fld_a9e80b4b3ed549488eb1173074758e3e
+      created: 1795010530255
+      modified: 1795010530255
+      sortKey: -1795010530255
+      description: ""
+    children:
+      - url: localhost:8082/tv
+        name: OBTER SITUAÇÃO
+        meta:
+          id: req_35835c4cf3f24c0d9b4059f999ccd434
+          created: 1795006225105
+          modified: 1795364811226
+          isPrivate: false
+          description: ""
+          sortKey: -1795010533746
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8082/tv/volume
+        name: ALTERAR VOLUME
+        meta:
+          id: req_fcbd816cbf7a48bfa8250255add5b67f
+          created: 1795006330143
+          modified: 1795373314873
+          isPrivate: false
+          description: ""
+          sortKey: -1795010533708.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"volume": 101}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8082/tv/estado
+        name: DESLIGAR
+        meta:
+          id: req_1a9dd76d8c064cdf9bb44ba256b4cc88
+          created: 1795006430996
+          modified: 1795364821406
+          isPrivate: false
+          description: ""
+          sortKey: -1795010533721
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"ligada": false}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8082/tv/estado
+        name: LIGAR
+        meta:
+          id: req_5d4536817eac4cff873bd7bd6058ccb9
+          created: 1795006451688
+          modified: 1795364815396
+          isPrivate: false
+          description: ""
+          sortKey: -1795010533733.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"ligada": true}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8082/tv/canal
+        name: ALTERAR CANAL
+        meta:
+          id: req_3b58653056164a218cd6c357ca0fce3b
+          created: 1795006510317
+          modified: 1795373655468
+          isPrivate: false
+          description: ""
+          sortKey: -1795010533714.75
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{"canal": 12}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: CENTRAL
+    meta:
+      id: fld_43f29f7382444e7cbbc3d6e13c7e0feb
+      created: 1795053011054
+      modified: 1795053011054
+      sortKey: -1795053011054
+      description: ""
+    children:
+      - url: localhost:8080/dispositivos
+        name: LISTAR DISPOSITIVOS
+        meta:
+          id: req_b39b658977ee495e920599bddae2504e
+          created: 1795052995433
+          modified: 1795383967501
+          isPrivate: false
+          description: ""
+          sortKey: -1795053694401
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes
+        name: LISTAR AMBIENTES
+        meta:
+          id: req_5c5f471589004cc1ba998312743a8b94
+          created: 1795198858164
+          modified: 1795207277157
+          isPrivate: false
+          description: ""
+          sortKey: -1795053694351
+        method: GET
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes
+        name: CRIAR AMBIENTE
+        meta:
+          id: req_4aa7e69fefc34bc082b75c4b79ceb6d7
+          created: 1795198908863
+          modified: 1795382168028
+          isPrivate: false
+          description: ""
+          sortKey: -1795032114048.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"nome": "sala"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes/sala
+        name: DELETAR AMBIENTE
+        meta:
+          id: req_5c70af400d8e4c7495ef0c6544b51b7b
+          created: 1795199237579
+          modified: 1795383749436
+          isPrivate: false
+          description: ""
+          sortKey: -1795029416510.6875
+        method: DELETE
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes/quarto/dispositivos/1
+        name: ADICIONAR DISPOSITIVO AMBIENTE
+        meta:
+          id: req_a6d273eaa7c449f2afedefdaddf6a828
+          created: 1795207143896
+          modified: 1795383906008
+          isPrivate: false
+          description: ""
+          sortKey: -1795026718972.875
+        method: POST
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes/quarto/dispositivos/1
+        name: DELETAR DISPOSITIVO AMBIENTE
+        meta:
+          id: req_ba6af270cbd841e086cf3233f8ec1356
+          created: 1795207156082
+          modified: 1795207264298
+          isPrivate: false
+          description: ""
+          sortKey: -1795015928821.625
+        method: DELETE
+        body:
+          mimeType: application/json
+          text: ""
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/dispositivos/1/canal
+        name: CONTROLAR DISPOSITIVO POR ID
+        meta:
+          id: req_6596ab33144747be9430d70c93d4d050
+          created: 1795207958723
+          modified: 1795379818241
+          isPrivate: false
+          description: ""
+          sortKey: -1795053694363.5
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: ' {"canal": 30}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: localhost:8080/ambientes/quarto/estado
+        name: LIGAR/DESLIGAR DISPOSITIVOS AMBIENTE
+        meta:
+          id: req_426b5ff00b87405ea1380d016745cf13
+          created: 1795383911474
+          modified: 1795384716055
+          isPrivate: false
+          description: ""
+          sortKey: -1795015928721.625
+        method: PATCH
+        body:
+          mimeType: application/json
+          text: '{ "ligada": false}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1794878544746
+    modified: 1794878544746
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1794878544697
+    modified: 1794878544697
+    isPrivate: false
