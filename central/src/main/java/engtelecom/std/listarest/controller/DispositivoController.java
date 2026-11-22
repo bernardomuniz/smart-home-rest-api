@@ -28,13 +28,6 @@ public class DispositivoController {
         return dispositivoService.buscarTodos();
     }
 
-    // Encaminha um get para o dispositivo com base no ID e retorna o estado dele
-    @GetMapping("/{id}")
-    @ResponseStatus(HttpStatus.OK)
-    public Map<String,Object> obterDispositivo(@PathVariable("id") long id) {
-        return dispositivoService.consultarDispositivoPorId(id);
-    }
-
     // Controla individualmente um dispositivo
     @PatchMapping ("/{id}/{operacao}")
     @ResponseStatus(HttpStatus.OK)

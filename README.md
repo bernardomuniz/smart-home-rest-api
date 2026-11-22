@@ -95,11 +95,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
     <img src="pictures/lampada/lampada4.png" width="800">
     </p>
 
-- **Exceção:** tentando alterar o brilho para 101.
-
-    <p align="center">
-    <img src="pictures/lampada/lampadaexececao.png" width="800">
-    </p>
 
 ## API TV
 
@@ -180,12 +175,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
     <img src="pictures/tv/tv4.png" width="800">
     </p>
 
-- **Exceção:** Tentando alterar o volume para 101.
-
-    <p align="center">
-    <img src="pictures/tv/exececaotv1.png" width="800">
-    </p>
-
 ### Alterar canal:
 
 - Não é possível alterar o canal para um valor negativo. Neste caso será gerado uma exceção com retorno HTTP 422 (*Unprocessable Entity*).
@@ -203,11 +192,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
     <img src="pictures/tv/tv5.png" width="800">
     </p>
 
-- **Exceção:** Tentando alterar o canal para -1.
-
-    <p align="center">
-    <img src="pictures/tv/exececaotv2.png" width="800">
-    </p>
 
 ## API Central
 
@@ -241,6 +225,7 @@ Após a inicialização da aplicação, será possível realizar requisições H
     </p>
 
 ### Controlar um dispositivo individualmente:
+- Caso for feita a tentativa de realizar uma operação não disponível para um dispositivo IOT, uma exceção 422 (*Unprocessable Entity*) será lançada. 
 
 - **Ligando ou desligando um dispositivo IOT:** 
     - No exemplo abaixo, será alterado o estado do dispositivo IOT com ID 1 (Lâmpada).
@@ -299,13 +284,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
         <img src="pictures/central/central5.png" width="800">
     </p>
 
-- **Exceção:**
-    - Caso for feita a tentativa de realizar uma operação não disponível para um dispositivo IOT, uma exceção 422 (*Unprocessable Entity*) será lançada. 
-    - No exemplo abaixo, foi feito a tentativa de alterar o canal da lâmpada.
-
-    <p align="center">
-        <img src="pictures/central/centralexececao1.png" width="800">
-    </p>
 
 ### Criar ou apagar um ambiente:
 - Inicialmente, antes de criar ou apagar um ambiente, é possível listar todos os ambientes criados atualmente dentro da API Central:
@@ -336,11 +314,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
         <img src="pictures/central/central7.png" width="800">
     </p>
 
-- **Exceção:** criando pela segunda vez um ambiente chamado `"quarto"`.
-
-    <p align="center">
-        <img src="pictures/central/centralexcecao2.png" width="800">
-    </p>
 
 - **Deletando um ambiente:**
     - Não é possível deletar um ambiente que não exista. Caso isso aconteça, será lançada uma exceção HTTP 404 (*Not Found*).
@@ -354,12 +327,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
 - **Retorno:**
     <p align="center">
         <img src="pictures/central/central8.png" width="800">
-    </p>
-
-- **Exceção:** deletando pela segunda vez o ambiente `"quarto"`.
-
-    <p align="center">
-        <img src="pictures/central/centralexcecao3.png" width="800">
     </p>
 
 ### Adicionar ou remover um dispositivo de um ambiente:
@@ -402,11 +369,6 @@ Após a inicialização da aplicação, será possível realizar requisições H
         <img src="pictures/central/central10.png" width="800">
     </p>
 
-- Ao listar novamente todos os ambientes, é possível observar que ficou somente o dispostivo com ID 2 no ambiente `quarto`.
-
-    <p align="center">
-        <img src="pictures/central/central11.png" width="800">
-    </p>
 
 ### Ligar/desligar todos os dispositivos de um ambiente
 
@@ -422,7 +384,7 @@ Após a inicialização da aplicação, será possível realizar requisições H
 - **Retorno:**
 
     <p align="center">
-        <img src="pictures/central/central12.png" width="800">
+        <img src="pictures/central/central11.png" width="800">
     </p>
 
 - **Desligando todos os dispositivos do ambiente quarto:**
@@ -436,5 +398,20 @@ Após a inicialização da aplicação, será possível realizar requisições H
 - **Retorno:**
 
     <p align="center">
-        <img src="pictures/central/central13.png" width="800">
+        <img src="pictures/central/central12.png" width="800">
     </p>
+
+
+## Implementações do sistema:
+Na tabela abaixo é listado os requisitos atendidos pelo projeto:
+
+<div align="center">
+
+| Requisito | Status |
+| --- | --- |
+| **API Lâmpada:** Ligar ou desligar, ajustar o seu brilho (0 a 100) e consultar situação atual.| Atendido |
+| **API TV:** Ligar ou desligar, aumentar ou diminuir volume, trocar de canal e consultar situação atual. | Atendido |
+| **API Central:** Consultar todos os dispositivos conectados na central, controlar um dispositivo individualmente, criar ou apagar um ambiente, adicionar ou remover um dispositivo de uma ambiente e ligar ou desligar todos os dispositivos de um ambiente. | Atendido |
+
+
+</div>
