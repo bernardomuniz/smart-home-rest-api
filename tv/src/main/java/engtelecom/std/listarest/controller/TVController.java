@@ -31,21 +31,21 @@ public class TVController {
         return this.tvService.getTV();
     }
     
-      // PATCH: alterando estado da TV
+    // PATCH: alterando estado da TV
     @PatchMapping("/estado")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarEstado(@Valid @RequestBody TVLigadaDTO dto){
-        tvService.alterarEstado(dto.ligada());
+    public TV atualizarEstado(@Valid @RequestBody TVLigadaDTO dto){
+        return tvService.alterarEstado(dto.ligada());
     }
 
     // PATCH: alterando canal da TV
     @PatchMapping("/canal")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarCanal(@Valid @RequestBody TVCanalDTO dto){
+    public TV atualizarCanal(@Valid @RequestBody TVCanalDTO dto){
         if(!tvService.validaCanal(dto.canal())){
            throw new CanalInvalidoException(dto.canal());
         }else{
-            tvService.alterarCanal(dto.canal());
+           return tvService.alterarCanal(dto.canal());
         }
     }
 
@@ -53,11 +53,11 @@ public class TVController {
     // PATCH: alterando volume da TV
     @PatchMapping("/volume")
     @ResponseStatus (HttpStatus.OK)
-    public void atualizarVolume(@Valid @RequestBody TVVolumeDTO dto){
+    public TV atualizarVolume(@Valid @RequestBody TVVolumeDTO dto){
         if(!tvService.validaVolume(dto.volume())){
            throw new VolumeInvalidoException(dto.volume());
         }else{
-            tvService.alterarVolume(dto.volume());
+            return tvService.alterarVolume(dto.volume());
         }
     }
 

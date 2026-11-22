@@ -20,7 +20,7 @@ import engtelecom.std.listarest.exceptions.BrilhoInvalidoException;
 //– Ligar ou desligar; Ajustar o seu brilho 0 a 100;
 //– Consultar situação atual (ex: desligado, nível de brilho 50
 @RestController
-@RequestMapping({"/lampada", "/lampada/"})
+@RequestMapping({ "/lampada", "/lampada/" })
 public class LampadaController {
     @Autowired
     private LampadaService lampadaService;
@@ -28,28 +28,28 @@ public class LampadaController {
     // GET: Buscando a situação da lâmpada
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
-    public Lampada obterSituacao(){
+    public Lampada obterSituacao() {
         return this.lampadaService.getLampada();
     }
-    
+
     // PATCH: alterando brilho da lampada
     @PatchMapping("/brilho")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarBrilho(@Valid @RequestBody LampadaBrilhoDTO dto){
-            if (!lampadaService.validaBrilho(dto.brilho())) {
-                throw new BrilhoInvalidoException(dto.brilho());
-            }else{
-                lampadaService.atualizarBrilho(dto.brilho());
-            }
-        
+    public Lampada atualizarBrilho(@Valid @RequestBody LampadaBrilhoDTO dto) {
+        if (!lampadaService.validaBrilho(dto.brilho())) {
+            throw new BrilhoInvalidoException(dto.brilho());
+        } else {
+            return lampadaService.atualizarBrilho(dto.brilho());
+        }
+
     }
 
     // PATCH: alterando estado da lampada
     @PatchMapping("/estado")
     @ResponseStatus(HttpStatus.OK)
-    public void atualizarEstado(@Valid @RequestBody LampadaLigadaDTO dto){
-            lampadaService.alterarEstado(dto.ligada());
-       
+    public Lampada atualizarEstado(@Valid @RequestBody LampadaLigadaDTO dto) {
+        return lampadaService.alterarEstado(dto.ligada());
+
     }
 
 }
