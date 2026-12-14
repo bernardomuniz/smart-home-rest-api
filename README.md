@@ -11,15 +11,9 @@ A home automation system made of **three independent RESTful microservices**: tw
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[Client<br/>curl / Insomnia / Bruno] -->|REST| C
-    subgraph Hub
-      C[Central API<br/>:8080<br/>/dispositivos, /ambientes]
-    end
-    C -->|HTTP client| L[Smart bulb API<br/>:8081<br/>/lampada]
-    C -->|HTTP client| T[TV API<br/>:8082<br/>/tv]
-```
+<p align="center"><img src="docs/architecture.png" alt="Architecture: client, central hub and device APIs" width="760"></p>
+
+<sub>Diagram source: <a href="docs/architecture.mmd"><code>docs/architecture.mmd</code></a> (Mermaid)</sub>
 
 The hub talks to each device through Java's `HttpClient` (10 s connection timeout) and keeps a per-device-type table of supported operations. Commands sent to a device that cannot perform them are rejected before any request leaves the hub.
 

@@ -1,0 +1,7 @@
+flowchart LR
+    U[Client<br/>curl / Insomnia / Bruno] -->|REST| C
+    subgraph Hub
+      C[Central API<br/>:8080<br/>/dispositivos, /ambientes]
+    end
+    C -->|HTTP client| L[Smart bulb API<br/>:8081<br/>/lampada]
+    C -->|HTTP client| T[TV API<br/>:8082<br/>/tv]
