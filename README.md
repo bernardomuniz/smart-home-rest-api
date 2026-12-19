@@ -2,8 +2,6 @@
 
 A home automation system made of **three independent RESTful microservices**: two simulated smart devices (a **smart bulb** and a **TV**) and a **central hub** that discovers them, groups them by room and controls them individually or all at once.
 
-*Assignment 2 of the Distributed Systems course (STD29006), Telecommunications Engineering, IFSC São José.*
-
 ## Architecture
 
 <p align="center"><img src="docs/architecture.png" alt="Architecture: client, central hub and device APIs" width="760"></p>
