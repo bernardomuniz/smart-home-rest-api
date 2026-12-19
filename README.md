@@ -81,7 +81,3 @@ To simulate more devices, start another instance on a new port (`./gradlew bootR
 | Validation error (brightness out of range) | TV state |
 |---|---|
 | ![422](pictures/lampada/lampadaexececao.png) | ![TV](pictures/tv/tv1.png) |
-
----
-
-Bernardo Muniz · Telecommunications Engineering student · IFSC São José, Brazil
