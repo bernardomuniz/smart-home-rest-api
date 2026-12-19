@@ -1,10 +1,5 @@
 # Smart Home REST API
 
-![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4-6DB33F?logo=springboot&logoColor=white)
-![OpenAPI](https://img.shields.io/badge/OpenAPI-Swagger%20UI-85EA2D?logo=swagger&logoColor=black)
-
-
 A home automation system made of **three independent RESTful microservices**: two simulated smart devices (a **smart bulb** and a **TV**) and a **central hub** that discovers them, groups them by room and controls them individually or all at once.
 
 *Assignment 2 of the Distributed Systems course (STD29006), Telecommunications Engineering, IFSC São José.*
